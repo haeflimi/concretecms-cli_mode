@@ -18,6 +18,10 @@ class Settings
     public const ACCESS_REGISTERED = 'registered';
     public const ACCESS_ADMINS = 'admins';
 
+    /** how the terminal opens: over the page, or as a panel on the left that pushes the page aside */
+    public const DISPLAY_OVERLAY = 'overlay';
+    public const DISPLAY_SIDE = 'side';
+
     public const FORCE_OFF = 'off';
     public const FORCE_VISITORS = 'visitors';
     public const FORCE_EVERYONE = 'everyone';
@@ -176,6 +180,16 @@ class Settings
     public function showLauncher(): bool
     {
         return (bool) $this->value('launcher', true);
+    }
+
+    public function getDisplay(): string
+    {
+        return $this->value('display', self::DISPLAY_OVERLAY) === self::DISPLAY_SIDE ? self::DISPLAY_SIDE : self::DISPLAY_OVERLAY;
+    }
+
+    public function saveDisplay(string $display): void
+    {
+        $this->store->save('cli_mode.display', $display === self::DISPLAY_SIDE ? self::DISPLAY_SIDE : self::DISPLAY_OVERLAY);
     }
 
     /**

@@ -34,6 +34,15 @@ defined('C5_EXECUTE') or die('Access Denied.');
             <div class="form-text"><?= t('Without it the terminal opens with the ` key or by adding #cli to a page address.') ?></div>
         </div>
         <div class="mb-3">
+            <label class="form-label" for="display"><?= t('How the terminal opens') ?></label>
+            <select class="form-select" name="display" id="display">
+                <?php foreach (['overlay' => t('Over the page (window in the middle)'), 'side' => t('As a panel on the left: the page moves aside and stays usable')] as $value => $label) { ?>
+                    <option value="<?= $value ?>"<?= $settings->getDisplay() === $value ? ' selected' : '' ?>><?= h($label) ?></option>
+                <?php } ?>
+            </select>
+            <div class="form-text"><?= t('The panel takes about a third of the window and stays open while you browse. Narrow windows (phones) always get the window over the page, and so do the mandatory mode and the 404 page.') ?></div>
+        </div>
+        <div class="mb-3">
             <label class="form-label" for="forced"><?= t('Mandatory mode') ?></label>
             <select class="form-select" name="forced" id="forced">
                 <?php foreach (['off' => t('Off: the terminal is an extra'), 'visitors' => t('Visitors who are not signed in must use the terminal'), 'everyone' => t('Everybody except administrators must use the terminal')] as $value => $label) { ?>

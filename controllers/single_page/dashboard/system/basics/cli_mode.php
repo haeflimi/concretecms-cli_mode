@@ -69,6 +69,7 @@ class CliMode extends DashboardPageController
                 (bool) $post->get('notfound'),
                 array_map('intval', (array) $post->all('exempt'))
             );
+            $this->app->make(Settings::class)->saveDisplay((string) $post->get('display'));
             $this->flash('success', t('The terminal settings were saved.'));
 
             return $this->buildRedirect($this->action(''));

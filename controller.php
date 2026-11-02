@@ -31,7 +31,7 @@ class Controller extends Package
 {
     protected $pkgHandle = 'cli_mode';
     protected $appVersionRequired = '9.0.0';
-    protected $pkgVersion = '1.18.0';
+    protected $pkgVersion = '1.19.0';
     protected $pkgAutoloaderRegistries = [
         'src' => 'CliMode',
     ];
@@ -113,6 +113,7 @@ class Controller extends Package
                 'complete' => $endpoint('/ccm/cli_mode/complete'),
                 'login' => $endpoint('/ccm/cli_mode/login'),
                 'launcher' => $settings->showLauncher() && !$forced && !$notFound,
+                'display' => $settings->getDisplay(),
                 'title' => t('Open the terminal (press `)'),
                 // texts of the browser side; boot sends them again in the terminal's language
                 'labels' => Settings::labels(),

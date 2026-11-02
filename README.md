@@ -92,6 +92,16 @@ without one shows the English text). The page also lists every registered comman
 
 Individual commands have their own access rules on top of that.
 
+### Overlay or side panel
+
+"How the terminal opens" (config `cli_mode.display`): **over the page** (`overlay`, the default: a window in the middle
+of a dimmed page) or **as a panel on the left** (`side`): the terminal takes about a third of the window
+(`--clim-side-width`, clamp(360px, 33vw, 640px)) and the page moves aside (`html.clim-side-open` → `body` margin) and stays
+usable. The panel stays open while the visitor browses (sessionStorage, no animation and no focus taken on the next
+page) until it is closed (×, Escape in the terminal, the ` key). Windows narrower than 1100px, the mandatory mode and
+the 404 page always use the full overlay. Themes can react to `html.clim-side-open` (theme_blackout switches its
+navigation to the burger layout, since the page has less room than the window width says).
+
 ### Replacing the 404 page
 
 The checkbox "Replace the 404 page with the terminal" turns the website's 404 page into a full-screen terminal. Its welcome
@@ -255,6 +265,7 @@ An attitude of level 0 (polite) does not know them: plain "command not found".
 
 ## Upgrading
 
+* **1.19.0** setting "How the terminal opens": overlay or side panel on the left that pushes the page aside.
 * **1.18.0** page attribute `cli_mode_exempt`: a ticked page and its subpages are not forced into the terminal.
 * **1.17.0** `balance` and `pay` come with community_store_open_orders instead of community_store_credit, so members can
   see and pay their open bills without store credit; `balance` shows the credit and the net only with

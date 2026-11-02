@@ -3909,3 +3909,15 @@ msgstr "Ohne erzwungenes Terminal (inkl. Unterseiten)"
 msgctxt "AttributeKeyName"
 msgid "Without mandatory terminal (incl. subpages)"
 msgstr "Ohne erzwungenes Terminal (inkl. Unterseiten)"
+
+msgid "How the terminal opens"
+msgstr "So öffnet sich das Terminal"
+
+msgid "Over the page (window in the middle)"
+msgstr "Über der Seite (Fenster in der Mitte)"
+
+msgid "As a panel on the left: the page moves aside and stays usable"
+msgstr "Als Leiste links: Die Seite rückt zur Seite und bleibt bedienbar"
+
+msgid "The panel takes about a third of the window and stays open while you browse. Narrow windows (phones) always get the window over the page, and so do the mandatory mode and the 404 page."
+msgstr "Die Leiste nimmt etwa ein Drittel des Fensters ein und bleibt offen, während man weitersurft. Schmale Fenster (Handys) bekommen immer das Fenster über der Seite, ebenso der Pflichtmodus und die 404-Seite."

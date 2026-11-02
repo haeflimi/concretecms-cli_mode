@@ -18,7 +18,9 @@
     }
 
     var THEMES = ['blackout', 'green', 'amber', 'matrix', 'paper'];
-    var STORE = { theme: 'climTheme', log: 'climLog', booted: 'climBooted', reopen: 'climReopen', landed: 'climLanded' };
+    var STORE = { theme: 'climTheme', log: 'climLog', booted: 'climBooted', reopen: 'climReopen', landed: 'climLanded', side: 'climSide' };
+    // the side panel needs room next to the page; narrower windows get the overlay
+    var SIDE_MIN_WIDTH = 1100;
 
     function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -86,6 +88,8 @@
         var inline = !!options.mount;
         // mandatory mode and the replaced 404 page turn the overlay into the page: full screen, no way to close it
         var locked = !inline && (!!cfg.forced || !!cfg.notfound);
+        // setting "display: side": a panel on the left that pushes the page aside instead of covering it
+        var side = !inline && !locked && cfg.display === 'side';
         var root, screen, out, promptEl, input, titleEl, launcher, keysEl;
         var state = { open: inline, booted: false, busy: false, token: '', prompt: null, history: [], index: -1, draft: '', opener: null, login: null, ask: null, reload: false };
 
@@ -219,20 +223,46 @@
                 state.booted = true;
                 state.busy = false;
                 input.disabled = false;
-                if (!inline) { input.focus(); }
+                if (!inline && state.focusOnBoot !== false) { input.focus(); }
                 if (inline && options.autorun && state.token) { return typeAndRun(options.autorun); }
                 return null;
             });
         }
 
-        function open() {
+        /** Side panel or overlay, for the current window width (called again on resize). */
+        function applyLayout() {
+            var asSide = side && state.open && window.innerWidth >= SIDE_MIN_WIDTH;
+            var html = document.documentElement;
+            root.classList.toggle('clim-side', asSide);
+            root.setAttribute('aria-modal', asSide ? 'false' : 'true');
+            html.classList.toggle('clim-side-open', asSide);
+            html.classList.toggle('clim-active', state.open && !asSide);
+        }
+
+        /** The page slides aside (or back) when the visitor opens or closes the panel, not on page loads. */
+        function animatePage() {
+            if (!side) { return; }
+            var html = document.documentElement;
+            html.classList.add('clim-side-motion');
+            setTimeout(function () { html.classList.remove('clim-side-motion'); }, 300);
+        }
+
+        /**
+         * @param {boolean} restore the side panel was open on the previous page: no animation, no focus taken
+         */
+        function open(restore) {
             if (inline || state.open) { return; }
+            restore = restore === true;
             state.open = true;
             state.opener = document.activeElement;
+            state.focusOnBoot = !restore;
             root.hidden = false;
-            document.documentElement.classList.add('clim-active');
+            root.classList.toggle('clim-still', restore);
+            if (!restore) { animatePage(); }
+            applyLayout();
+            if (side) { store(STORE.side, '1'); }
             launcher && (launcher.hidden = true);
-            if (!state.booted) { boot(); } else { input.focus(); }
+            if (!state.booted) { boot(); } else if (!restore) { input.focus(); }
             scroll();
         }
 
@@ -242,7 +272,9 @@
             if (state.login) { endLogin(); }
             state.open = false;
             root.hidden = true;
-            document.documentElement.classList.remove('clim-active');
+            animatePage();
+            applyLayout();
+            store(STORE.side, null);
             launcher && (launcher.hidden = false);
             if (state.opener && state.opener.focus) { try { state.opener.focus(); } catch (e) { /* ignore */ } }
             // signed in meanwhile: the page behind the terminal still shows the guest
@@ -435,13 +467,14 @@
                 else if (a.type === 'login') { startLogin(a.data.username || ''); }
                 else if (a.type === 'labels') { setLabels(a.data); }
                 else if (a.type === 'reload') {
-                    if (a.data.now || inline) { setTimeout(function () { window.location.reload(); }, 900); } else { state.reload = true; }
+                    if (a.data.now || inline || (side && state.open && window.innerWidth >= SIDE_MIN_WIDTH)) { setTimeout(function () { window.location.reload(); }, 900); } else { state.reload = true; }
                 }
                 else if (a.type === 'redirect') {
                     // leaving for another page closes the overlay (data.reopen asks for it to come back there)
                     if (a.data.reopen && !inline) { store(STORE.reopen, '1'); }
                     setTimeout(function () {
-                        close();
+                        // the side panel stays: it comes back by itself on the next page
+                        if (!(side && a.data.reopen)) { close(); }
                         window.location.href = a.data.url;
                     }, 700);
                 }
@@ -637,13 +670,21 @@
                 }
             });
             window.addEventListener('hashchange', function () { if (window.location.hash === '#cli') { open(); } });
-            if (locked || window.location.hash === '#cli' || store(STORE.reopen)) {
-                store(STORE.reopen, null);
+            if (side) { window.addEventListener('resize', function () { if (state.open) { applyLayout(); } }); }
+            var reopen = store(STORE.reopen);
+            store(STORE.reopen, null);
+            if (locked || window.location.hash === '#cli') {
+                open();
+            } else if (side && store(STORE.side)) {
+                // the side panel stays open while the visitor browses; after "open <page>" it keeps the keyboard
+                open(true);
+                if (reopen) { state.focusOnBoot = true; }
+            } else if (reopen) {
                 open();
             }
         }
 
-        return { open: open, close: close, run: run, root: root };
+        return { open: function () { open(); }, close: close, run: run, root: root };
     }
 
     function mountInline(container) {
