@@ -245,6 +245,10 @@ The keys and their arguments are listed in the `Attitude` class. Register it lik
 `on_cli_mode_register_attitudes`, or in `application/config/cli_mode.php`: `'attitudes' => [\Application\Terminal\PirateAttitude::class]`.
 It then shows up in the dashboard. Your own commands can use messages of the attitude too: `$c->snark->say('my_key', $arg)`.
 
+Built-in easter egg: **Gunnar Laghammer** (`attitude gunnar`, never the default), the divine NPC of the Community Event
+Manager's seat agent. Besides the standard keys he brings `seat_claimed`, `seat_released`, `seat_draft`, `signup_done`
+and `attitude_hello`, which the LAN commands and `attitude` print when the active attitude has them. `fortune` hints at him.
+
 ### DOS commands
 
 For visitors whose fingers still type `dir`: hidden DOS commands (`Command\Fun\DosCommands`), also in capitals.

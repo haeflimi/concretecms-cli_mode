@@ -3,6 +3,7 @@
 namespace Concrete\Package\CliMode;
 
 use CliMode\Command\Builtin;
+use CliMode\Terminal\Attitude\GunnarAttitude;
 use CliMode\Terminal\Attitude\MildlySnarkyAttitude;
 use CliMode\Terminal\Attitude\PoliteAttitude;
 use CliMode\Terminal\Attitude\SuperSnarkyAttitude;
@@ -53,7 +54,8 @@ class Controller extends Package
         $this->app->singleton(AttitudeRegistry::class);
 
         $this->app->make('director')->addListener('on_cli_mode_register_attitudes', function ($event) {
-            foreach ([new PoliteAttitude(), new MildlySnarkyAttitude(), new SuperSnarkyAttitude()] as $attitude) {
+            // Gunnar: the seat agent's thunder god, an easter egg ("attitude gunnar"), never the default
+            foreach ([new PoliteAttitude(), new MildlySnarkyAttitude(), new SuperSnarkyAttitude(), new GunnarAttitude()] as $attitude) {
                 $event->getRegistry()->register($attitude);
             }
         });

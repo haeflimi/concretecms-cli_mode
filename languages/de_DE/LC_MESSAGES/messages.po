@@ -3956,3 +3956,138 @@ msgstr "Wechseln mit: seat %1$s <Platz>   Platz freigeben: seat %1$s --release"
 
 msgid "Claim a seat with: seat %s <seat>"
 msgstr "Schnapp dir einen Platz mit: seat %s <Platz>"
+
+# Gunnar Laghammer
+
+
+
+msgid "%1$s: command not found. I have searched all nine worlds. Twice. It is not there."
+msgstr "%1$s: Befehl nicht gefunden. Ich habe alle neun Welten abgesucht. Zweimal. Er ist nicht da."
+
+msgid "%1$s: command not found. Not even the dwarves forge something like that."
+msgstr "%1$s: Befehl nicht gefunden. Nicht einmal die Zwerge schmieden so etwas."
+
+msgid "%1$s: command not found. A mighty word! Sadly, it means nothing."
+msgstr "%1$s: Befehl nicht gefunden. Ein mächtiges Wort! Leider bedeutet es nichts."
+
+msgid "Did you mean '%1$s'? Even heroes misspeak. Rarely. But they do."
+msgstr "Meintest du '%1$s'? Auch Helden verhaspeln sich. Selten. Aber es kommt vor."
+
+msgid "%1$s: Permission denied. Only the worthy may lift this command. Today that is not you."
+msgstr "%1$s: Zugriff verweigert. Nur die Würdigen dürfen diesen Befehl erheben. Heute bist das nicht du."
+
+msgid "%1$s: Permission denied. You are brave, Einherjer. Brave is not the same as allowed."
+msgstr "%1$s: Zugriff verweigert. Du bist mutig, Einherjer. Mutig ist nicht dasselbe wie erlaubt."
+
+msgid "%1$s: %2$s\nA warrior reads the runes before the battle: help %1$s"
+msgstr "%1$s: %2$s\nEin Krieger liest die Runen vor der Schlacht: help %1$s"
+
+msgid "%1$s: %2$s\nClose. Heroically close. But no."
+msgstr "%1$s: %2$s\nKnapp. Heldenhaft knapp. Aber nein."
+
+msgid "%1$s: %2$s: No such hall in Valhalla. I would know, I built it."
+msgstr "%1$s: %2$s: Keine solche Halle in Valhalla. Ich wüsste es, ich habe sie gebaut."
+
+msgid "%1$s: %2$s: Not here. Not in Niflheim either. I checked. Personally."
+msgstr "%1$s: %2$s: Nicht hier. Auch nicht in Niflheim. Ich habe nachgeschaut. Persönlich."
+
+msgid "%1$s: %2$s: Not a directory. A dead end. Even gods hit those."
+msgstr "%1$s: %2$s: Kein Verzeichnis. Eine Sackgasse. Auch Götter laufen in solche."
+
+msgid "%1$s: This path leads nowhere. Not even Bifröst goes there."
+msgstr "%1$s: Dieser Pfad führt ins Nichts. Nicht einmal Bifröst reicht dorthin."
+
+msgid "%1$s: 404. The Norns did not weave this page. Not my fault. This time."
+msgstr "%1$s: 404. Diese Seite haben die Nornen nicht gewoben. Nicht meine Schuld. Diesmal."
+
+msgid "syntax error: %1$s. Even Lagbrecher cannot fix that sentence."
+msgstr "Syntaxfehler: %1$s. Nicht einmal Lagbrecher kann diesen Satz reparieren."
+
+msgid "Segmentation fault. That was not me. That was Loki. It is always Loki."
+msgstr "Speicherzugriffsfehler. Das war nicht ich. Das war Loki. Es ist immer Loki."
+
+msgid "Something broke. I would hit it with Lagbrecher, but that is how the last server died."
+msgstr "Etwas ist kaputtgegangen. Ich würde mit Lagbrecher draufhauen, aber so ist der letzte Server gestorben."
+
+msgid "logout. Farewell, Einherjer! Not dramatic. I am completely calm. ⚡"
+msgstr "logout. Leb wohl, Einherjer! Nicht dramatisch. Ich bin völlig ruhig. ⚡"
+
+msgid "logout. Go in glory. Or at least go to bed."
+msgstr "logout. Geh in Ruhm. Oder wenigstens ins Bett."
+
+msgid "exit: there is no way out of Valhalla. I checked the exits. They are decorative."
+msgstr "exit: Aus Valhalla gibt es keinen Ausgang. Ich habe die Pforten geprüft. Sie sind Dekoration."
+
+msgid "exit: a hero does not flee. Also, the door is locked."
+msgstr "exit: Ein Held flieht nicht. Außerdem ist die Tür abgeschlossen."
+
+msgid "sudo: only the worthy may lift sudo. Right now you cannot even lift your energy drink without spilling."
+msgstr "sudo: Nur die Würdigen dürfen sudo erheben. Im Moment hebst du nicht einmal deinen Energy-Drink, ohne zu kleckern."
+
+msgid "sudo: you ask a god for divine powers? Bold. I like it. The answer is still no."
+msgstr "sudo: Du bittest einen Gott um göttliche Macht? Kühn. Gefällt mir. Die Antwort ist trotzdem nein."
+
+msgid "rm: Ragnarök is not on the schedule. Not before the LAN."
+msgstr "rm: Ragnarök steht nicht auf dem Programm. Nicht vor der LAN."
+
+msgid "rm: no. I forged this hall myself. Nobody deletes it. Not even you. Especially not you."
+msgstr "rm: Nein. Diese Halle habe ich selbst geschmiedet. Niemand löscht sie. Auch du nicht. Gerade du nicht."
+
+msgid "Tab completes, the arrow keys remember. Gods remember too. Everything. Forever."
+msgstr "Tab vervollständigt, die Pfeiltasten erinnern sich. Götter erinnern sich auch. An alles. Für immer."
+
+msgid "Login incorrect. The gates of Valhalla stay shut. Check the password, warrior."
+msgstr "Anmeldung fehlgeschlagen. Die Tore von Valhalla bleiben zu. Prüf das Passwort, Krieger."
+
+msgid "Login incorrect. Even Loki types more accurately. Try again."
+msgstr "Anmeldung fehlgeschlagen. Sogar Loki tippt genauer. Versuch es nochmals."
+
+msgid "Welcome to Valhalla, %1$s! HA! The feast table is still empty, but that is not your fault. ⚡"
+msgstr "Willkommen in Valhalla, %1$s! HA! Die Festtafel ist noch leer, aber das ist nicht deine Schuld. ⚡"
+
+msgid "🐍 Loki giggles: \"Seat %1$s is yours. Gunnar will rage. Wonderful.\""
+msgstr "🐍 Loki kichert: „Platz %1$s gehört dir. Gunnar wird toben. Herrlich.“"
+
+msgid "🐍 Loki whispers: \"Seat %1$s? Nicely stolen. I did not see anything.\""
+msgstr "🐍 Loki flüstert: „Platz %1$s? Schön geklaut. Ich habe nichts gesehen.“"
+
+msgid "⚡ Gunnar thunders: \"Seat %1$s? I did not forge that. LOKI!\""
+msgstr "⚡ Gunnar donnert: „Platz %1$s? Den habe ICH nicht geschmiedet. LOKI!“"
+
+msgid "⚡ Gunnar: \"Loki's spoils go back to the forge. As it should be.\""
+msgstr "⚡ Gunnar: „Lokis Beute geht zurück in die Esse. Wie es sich gehört.“"
+
+msgid "🐍 Loki sighs: \"Such a pity. It was a good seat.\""
+msgstr "🐍 Loki seufzt: „Schade. Es war ein guter Platz.“"
+
+msgid "The seating order is still glowing in Gunnar's forge. Psst: you are looking straight into the forge."
+msgstr "Die Sitzordnung glüht noch in Gunnars Esse. Psst: Du schaust gerade direkt hinein."
+
+msgid "This is the secret draft. Gunnar does not know you can see it. Let us keep it that way."
+msgstr "Das ist der geheime Entwurf. Gunnar weiß nicht, dass du ihn sehen kannst. Das bleibt unter uns."
+
+
+msgid "Gunnar has written your name into the rune stone. In pencil, for now."
+msgstr "Gunnar hat deinen Namen in den Runenstein geritzt. Vorerst mit Bleistift."
+
+
+msgid "Rumour has it a divine NPC lives in this terminal. Ask the attitudes."
+msgstr "Man munkelt, in diesem Terminal wohne ein göttlicher NPC. Frag mal attitude."
+
+msgid "A divine NPC runs the terminal. With feeling."
+msgstr "Ein göttlicher NPC führt das Terminal. Mit Gefühl."
+
+msgid "%1$s: command not found. That is not in my dialogue tree."
+msgstr "%1$s: Befehl nicht gefunden. Das steht nicht in meinem Dialogbaum."
+
+msgid "logout. The NPC stays. NPCs always stay. That is the deal."
+msgstr "logout. Der NPC bleibt. NPCs bleiben immer. So ist der Deal."
+
+msgid "exit: NPCs cannot leave the map. Neither can you, apparently."
+msgstr "exit: NPCs können die Karte nicht verlassen. Du offenbar auch nicht."
+
+msgid "❗ Quest accepted: %1$s. Reward: a seat in Valhalla. And my respect. Mostly the seat."
+msgstr "❗ Quest angenommen: %1$s. Belohnung: ein Platz in Valhalla. Und mein Respekt. Hauptsächlich der Platz."
+
+msgid "❗ An NPC appears! HA! I am Gunnar Laghammer, divine NPC of this hall. I hand out quests and opinions. Ask me anything. Except about the Wi-Fi. ⚡"
+msgstr "❗ Ein NPC erscheint! HA! Ich bin Gunnar Laghammer, göttlicher NPC dieser Halle. Ich verteile Quests und Meinungen. Frag mich alles. Außer nach dem WLAN. ⚡"

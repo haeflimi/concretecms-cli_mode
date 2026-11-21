@@ -722,6 +722,8 @@ class Builtin
                     t('Today is a good day to back up your save games.'),
                     t('You will soon meet a stranger. He will ask for your Wi-Fi password.'),
                     t('The seat you pick is the seat somebody else wanted. This is the way.'),
+                    // easter egg: Gunnar Laghammer, the seat agent's divine NPC, lives in here too ("attitude gunnar")
+                    t('Rumour has it a divine NPC lives in this terminal. Ask the attitudes.'),
                 ];
                 $out->writeln($fortunes[array_rand($fortunes)], OutputInterface::OUTPUT_RAW);
 

@@ -281,6 +281,9 @@ class EventCommands
                 return 0;
             }
             $out->writeln('<ok>' . t('You are signed up for %s!', $name) . '</ok>');
+            if (($remark = $c->snark->say('signup_done', $name)) !== '') {
+                $out->writeln('<snark>' . OutputFormatter::escape($remark) . '</snark>');
+            }
             self::seatHint($c, $out, $event, $participant);
 
             return 0;
@@ -532,6 +535,9 @@ class EventCommands
                 if ($release) {
                     $agent->releaseClaim($participant);
                     $out->writeln(t('Claim released. You keep seat %s for now, but the seat agent may move you again.', OutputFormatter::escape((string) $participant->getSeatID())));
+                    if (($remark = $c->snark->say('seat_released')) !== '') {
+                        $out->writeln('<snark>' . OutputFormatter::escape($remark) . '</snark>');
+                    }
 
                     return 0;
                 }
@@ -545,6 +551,9 @@ class EventCommands
                 $out->writeln('<ok>' . t('Seat %s is yours. The seat agent plans around it.', $seatID) . '</ok>');
                 if ($phase === Event::SEAT_PHASE_COLLECTING) {
                     $out->writeln('<dim>' . t('Psst: the plan is still secret. Whoever had this seat in the draft gets another one.') . '</dim>');
+                }
+                if (($remark = $c->snark->say('seat_claimed', $seatID)) !== '') {
+                    $out->writeln('<snark>' . OutputFormatter::escape($remark) . '</snark>');
                 }
 
                 return 0;
@@ -577,6 +586,9 @@ class EventCommands
         }
         $title = $phase === Event::SEAT_PHASE_COLLECTING ? t('secret draft of the seat agent') : ($phase === Event::SEAT_PHASE_LOCKED ? t('final seat plan') : t('seat plan of the seat agent'));
         $out->writeln('<accent>' . OutputFormatter::escape($event->getName()) . '</accent>  <dim>' . $title . '</dim>  ' . t('%1$d of %2$d seats free', count($ids) - count($taken), count($ids)));
+        if ($phase === Event::SEAT_PHASE_COLLECTING && ($remark = $c->snark->say('seat_draft')) !== '') {
+            $out->writeln('<snark>' . OutputFormatter::escape($remark) . '</snark>');
+        }
         foreach ($rows as $seats) {
             $cells = array_map(static function ($id) use ($taken, $claimed, $mine, $width) {
                 $cell = OutputFormatter::escape(str_pad($id, $width));

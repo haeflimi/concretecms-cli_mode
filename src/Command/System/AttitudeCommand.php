@@ -79,7 +79,11 @@ class AttitudeCommand extends TerminalCommand
         // the rest of the line (after && or a pipe) already speaks the new attitude
         $c->snark = new Snark($attitudes[$name]);
         $output->writeln('<ok>' . t('Attitude: %s', OutputFormatter::escape($attitudes[$name]->name())) . '</ok>');
-        if (($remark = $c->snark->success()) !== null) {
+        // an attitude may greet when it is chosen (Gunnar does), else the usual success remark
+        $hello = $c->snark->say('attitude_hello');
+        if ($hello !== '') {
+            $output->writeln('<snark>' . OutputFormatter::escape($hello) . '</snark>');
+        } elseif (($remark = $c->snark->success()) !== null) {
             $output->writeln('<snark>' . OutputFormatter::escape($remark) . '</snark>');
         }
 
