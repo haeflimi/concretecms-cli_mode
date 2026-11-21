@@ -317,6 +317,10 @@ class EventCommands
             }
             $participant = $participation->getParticipant($event, (int) $c->user->getUserID());
             $wanted = trim((string) $in->getArgument('seat'));
+            if ($event->isSeatAgentEnabled()) {
+                // the seat agent places everybody; the terminal is the back door (see agentSeat())
+                return self::agentSeat($c, $out, $event, $participant, $wanted, (bool) $in->getOption('release'));
+            }
             try {
                 if ($in->getOption('release')) {
                     if (!$participant || !$participant->getSeatID()) {
@@ -504,6 +508,118 @@ class EventCommands
         }
 
         return $preferMine && $upcoming ? reset($upcoming) : null;
+    }
+
+    /**
+     * "seat" on an event whose seats the seat agent places: the hack for people who try the terminal. It shows the
+     * agent's plan even while it is still secret (names as the event page's participant list allows) and lets a
+     * registered participant claim any seat nobody claimed yet (after the reveal: any free seat). Claimed seats are
+     * pinned, so the agent plans around them; --release gives the claim up (the seat stays until the agent moves it).
+     */
+    protected static function agentSeat(Context $c, OutputInterface $out, Event $event, ?Participant $participant, string $wanted, bool $release): int
+    {
+        $participation = $c->app->make(ParticipationService::class);
+        $agent = $c->app->make(\CommunityEventManager\SeatAgent\SeatAgentService::class);
+        $registered = $participant !== null && $participant->isRegistered();
+        $phase = $event->getSeatPhase();
+        try {
+            if ($release || $wanted !== '') {
+                if (!$registered) {
+                    $out->writeln('<error> ' . t('Sign up first: signup %s', $event->getID()) . ' </error>');
+
+                    return 1;
+                }
+                if ($release) {
+                    $agent->releaseClaim($participant);
+                    $out->writeln(t('Claim released. You keep seat %s for now, but the seat agent may move you again.', OutputFormatter::escape((string) $participant->getSeatID())));
+
+                    return 0;
+                }
+                $seatID = self::matchSeat($event->getSeatIDs(), $wanted);
+                if ($seatID === null) {
+                    $out->writeln('<error> ' . t('The seat "%s" doesn\'t exist.', OutputFormatter::escape($wanted)) . ' </error>');
+
+                    return 1;
+                }
+                $agent->claim($participant, $seatID);
+                $out->writeln('<ok>' . t('Seat %s is yours. The seat agent plans around it.', $seatID) . '</ok>');
+                if ($phase === Event::SEAT_PHASE_COLLECTING) {
+                    $out->writeln('<dim>' . t('Psst: the plan is still secret. Whoever had this seat in the draft gets another one.') . '</dim>');
+                }
+
+                return 0;
+            }
+        } catch (UserMessageException $e) {
+            $out->writeln('<error> ' . OutputFormatter::escape($e->getMessage()) . ' </error>');
+
+            return 1;
+        }
+
+        // the plan, the secret draft included
+        $holdersService = $c->app->make(\CommunityEventManager\Seat\SeatHolders::class);
+        $page = $c->app->make(EventService::class)->getPage($event);
+        $showNames = $holdersService->namesVisibleOnPage($page, $event, $c->user);
+        [$taken] = $holdersService->forEvent($event, $showNames, true);
+        $claimed = [];
+        foreach ($agent->getWishes($event) as $wish) {
+            if ($wish->getPinnedSeatID() !== null) {
+                $claimed[$wish->getPinnedSeatID()] = $wish->getPinSource();
+            }
+        }
+        $mine = $registered ? $participant->getSeatID() : null;
+        $ids = $event->getSeatIDs();
+        natsort($ids);
+        $ids = array_values($ids);
+        $width = max(array_map('mb_strlen', $ids));
+        $rows = [];
+        foreach ($ids as $id) {
+            $rows[preg_match('/^\D*/', $id, $m) && $m[0] !== '' ? rtrim($m[0], '-_ ') : '#'][] = $id;
+        }
+        $title = $phase === Event::SEAT_PHASE_COLLECTING ? t('secret draft of the seat agent') : ($phase === Event::SEAT_PHASE_LOCKED ? t('final seat plan') : t('seat plan of the seat agent'));
+        $out->writeln('<accent>' . OutputFormatter::escape($event->getName()) . '</accent>  <dim>' . $title . '</dim>  ' . t('%1$d of %2$d seats free', count($ids) - count($taken), count($ids)));
+        foreach ($rows as $seats) {
+            $cells = array_map(static function ($id) use ($taken, $claimed, $mine, $width) {
+                $cell = OutputFormatter::escape(str_pad($id, $width));
+                if ($id === $mine) {
+                    return '<accent>' . $cell . '</accent>';
+                }
+                if (isset($claimed[$id])) {
+                    return '<warn>' . $cell . '</warn>';
+                }
+
+                return isset($taken[$id]) ? '<dim>' . $cell . '</dim>' : '<ok>' . $cell . '</ok>';
+            }, $seats);
+            foreach (array_chunk($cells, 12) as $chunk) {
+                $out->writeln('  ' . implode(' ', $chunk));
+            }
+        }
+        $out->writeln('<dim>' . t('green = free, grey = in the plan, yellow = claimed or fixed') . ($mine ? ', ' . t('highlighted = yours') : '') . '</dim>');
+        if ($showNames && $taken !== []) {
+            $entries = [];
+            foreach ($ids as $id) {
+                if (isset($taken[$id])) {
+                    $entries[] = str_pad($id, $width) . ' ' . mb_substr($taken[$id], 0, 16) . (isset($claimed[$id]) ? '*' : '');
+                }
+            }
+            $column = max(array_map('mb_strlen', $entries)) + 2;
+            foreach (array_chunk($entries, 4) as $chunk) {
+                $out->writeln('  ' . OutputFormatter::escape(implode('', array_map(static function ($entry) use ($column) {
+                    return $entry . str_repeat(' ', max(0, $column - mb_strlen($entry)));
+                }, $chunk))));
+            }
+            $out->writeln('<dim>' . t('* = claimed or fixed, the seat agent keeps it') . '</dim>');
+        }
+        if ($phase === Event::SEAT_PHASE_LOCKED) {
+            $out->writeln('<dim>' . t('The seats are final now.') . '</dim>');
+        } elseif ($registered) {
+            $out->writeln(OutputFormatter::escape(isset($claimed[(string) $mine]) && $claimed[(string) $mine] === \CommunityEventManager\Entity\SeatWish::PIN_SELF
+                ? t('Move with: seat %1$s <seat>   give the claim up: seat %1$s --release', $event->getID())
+                : t('Claim a seat with: seat %s <seat>', $event->getID())));
+        } else {
+            $out->writeln('<dim>' . t('Sign up first: signup %s', $event->getID()) . '</dim>');
+        }
+
+        return 0;
     }
 
     protected static function seatHint(Context $c, OutputInterface $out, Event $event, ?Participant $participant): void

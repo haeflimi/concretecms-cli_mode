@@ -3921,3 +3921,38 @@ msgstr "Als Leiste links: Die Seite rückt zur Seite und bleibt bedienbar"
 
 msgid "The panel takes about a third of the window and stays open while you browse. Narrow windows (phones) always get the window over the page, and so do the mandatory mode and the 404 page."
 msgstr "Die Leiste nimmt etwa ein Drittel des Fensters ein und bleibt offen, während man weitersurft. Schmale Fenster (Handys) bekommen immer das Fenster über der Seite, ebenso der Pflichtmodus und die 404-Seite."
+
+# Seat agent
+
+msgid "Claim released. You keep seat %s for now, but the seat agent may move you again."
+msgstr "Platz freigegeben. Du behältst Platz %s vorerst, aber der Sitzplatz-Agent darf dich wieder umplatzieren."
+
+msgid "Seat %s is yours. The seat agent plans around it."
+msgstr "Platz %s gehört dir. Der Sitzplatz-Agent plant darum herum."
+
+msgid "Psst: the plan is still secret. Whoever had this seat in the draft gets another one."
+msgstr "Psst: Der Plan ist noch geheim. Wer diesen Platz im Entwurf hatte, bekommt einen anderen."
+
+msgid "secret draft of the seat agent"
+msgstr "geheimer Entwurf des Sitzplatz-Agenten"
+
+msgid "final seat plan"
+msgstr "definitiver Sitzplan"
+
+msgid "seat plan of the seat agent"
+msgstr "Sitzplan des Sitzplatz-Agenten"
+
+msgid "green = free, grey = in the plan, yellow = claimed or fixed"
+msgstr "grün = frei, grau = im Plan, gelb = geschnappt oder fix"
+
+msgid "* = claimed or fixed, the seat agent keeps it"
+msgstr "* = geschnappt oder fix, der Sitzplatz-Agent behält ihn bei"
+
+msgid "The seats are final now."
+msgstr "Die Plätze sind jetzt definitiv."
+
+msgid "Move with: seat %1$s <seat>   give the claim up: seat %1$s --release"
+msgstr "Wechseln mit: seat %1$s <Platz>   Platz freigeben: seat %1$s --release"
+
+msgid "Claim a seat with: seat %s <seat>"
+msgstr "Schnapp dir einen Platz mit: seat %s <Platz>"
