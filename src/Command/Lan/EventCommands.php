@@ -169,7 +169,7 @@ class EventCommands
                     $row[] = $name !== '' ? OutputFormatter::escape($name) : '-';
                 }
                 $row[] = $labels[$participant->getStatus()] ?? $participant->getStatus();
-                $row[] = $participant->getSeatID() ? OutputFormatter::escape($participant->getSeatID()) : '-';
+                $row[] = $participant->getVisibleSeatID() ? OutputFormatter::escape($participant->getVisibleSeatID()) : '-';
                 if ($admin) {
                     $row[] = $participant->getCheckedInAt() ? $participant->getCheckedInAt()->format('d.m. H:i') : '-';
                 }
@@ -251,7 +251,7 @@ class EventCommands
                 }
                 $participant = $participation->getParticipant($event, (int) $c->user->getUserID());
                 if ($participant && $participant->isSignedUp()) {
-                    $out->writeln($participant->isWaitlisted() ? t('You are on the waitlist for %s.', $name) : t('You are already signed up for %s.', $name) . ($participant->getSeatID() ? ' ' . t('Seat: %s', '<info>' . OutputFormatter::escape($participant->getSeatID()) . '</info>') : ''));
+                    $out->writeln($participant->isWaitlisted() ? t('You are on the waitlist for %s.', $name) : t('You are already signed up for %s.', $name) . ($participant->getVisibleSeatID() ? ' ' . t('Seat: %s', '<info>' . OutputFormatter::escape($participant->getVisibleSeatID()) . '</info>') : ''));
                     self::seatHint($c, $out, $event, $participant);
 
                     return 0;
@@ -353,8 +353,8 @@ class EventCommands
             }
 
             // the plan: one line per row of seats (A, B, ...), mine highlighted, taken ones dimmed
-            $taken = $participation->getSeatAssignments($event);
-            $mine = $participant ? $participant->getSeatID() : null;
+            $taken = $participation->getVisibleSeatAssignments($event);
+            $mine = $participant ? $participant->getVisibleSeatID() : null;
             $rows = [];
             $ids = $event->getSeatIDs();
             natsort($ids);
@@ -433,7 +433,7 @@ class EventCommands
                     $event->getStartsAt() ? $event->getStartsAt()->format('d.m.Y H:i') : '-',
                     OutputFormatter::escape($event->getName()),
                     $status,
-                    $p->getSeatID() ? OutputFormatter::escape($p->getSeatID()) : '-',
+                    $p->getVisibleSeatID() ? OutputFormatter::escape($p->getVisibleSeatID()) : '-',
                     $tickets[$p->getTicketStatus()] ?? '-',
                 ];
             }

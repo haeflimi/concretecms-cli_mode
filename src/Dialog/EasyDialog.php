@@ -417,8 +417,8 @@ class EasyDialog extends Dialog
         $participation = $c->app->make(ParticipationService::class);
         $participant = $event ? $participation->getParticipant($event, (int) $c->user->getUserID()) : null;
         if (!$participant || $participant->getSeatID() || !$participation->canChooseSeat($event, $participant)) {
-            if ($participant && $participant->getSeatID()) {
-                $out->writeln(t('Your seat: %s', '<info>' . OutputFormatter::escape($participant->getSeatID()) . '</info>'));
+            if ($participant && $participant->getVisibleSeatID()) {
+                $out->writeln(t('Your seat: %s', '<info>' . OutputFormatter::escape($participant->getVisibleSeatID()) . '</info>'));
             }
 
             return $this->payStep($c, $out);
@@ -512,7 +512,7 @@ class EasyDialog extends Dialog
         if (!$event) {
             return 'A1';
         }
-        $taken = $c->app->make(ParticipationService::class)->getSeatAssignments($event);
+        $taken = $c->app->make(ParticipationService::class)->getVisibleSeatAssignments($event);
         foreach ($event->getSeatIDs() as $id) {
             if (!isset($taken[$id])) {
                 return $id;
