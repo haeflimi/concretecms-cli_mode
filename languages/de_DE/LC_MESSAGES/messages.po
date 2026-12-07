@@ -4091,3 +4091,6 @@ msgstr "❗ Quest angenommen: %1$s. Belohnung: ein Platz in Valhalla. Und mein R
 
 msgid "❗ An NPC appears! HA! I am Gunnar Laghammer, divine NPC of this hall. I hand out quests and opinions. Ask me anything. Except about the Wi-Fi. ⚡"
 msgstr "❗ Ein NPC erscheint! HA! Ich bin Gunnar Laghammer, göttlicher NPC dieser Halle. Ich verteile Quests und Meinungen. Frag mich alles. Außer nach dem WLAN. ⚡"
+
+msgid "You are in: your ticket for %1$s is reserved. Pay it by %2$s (run \"pay\"), or your place is released."
+msgstr "Du bist dabei: dein Ticket für %1$s ist reserviert. Bezahl es bis %2$s (mit \"pay\"), sonst wird dein Platz freigegeben."

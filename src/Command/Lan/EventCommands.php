@@ -155,6 +155,9 @@ class EventCommands
             }
             $labels = [
                 Participant::STATUS_REGISTERED => t('signed up'),
+                // the stage of the check-in is for admins: everybody else sees "signed up"
+                'attending' => $admin ? t('checked in') : t('signed up'),
+                'attended' => $admin ? t('was there') : t('signed up'),
                 Participant::STATUS_WAITLISTED => t('waitlist'),
                 Participant::STATUS_INTERESTED => t('interested'),
                 Participant::STATUS_CANCELLED => t('cancelled'),
@@ -259,7 +262,11 @@ class EventCommands
                 if ($event->isTicketsEnabled()) {
                     $url = $c->app->make(TicketService::class)->startCheckout($event, $c->user, []);
                     if ($url === '') {
-                        $out->writeln('<ok>' . t('You are in: your ticket for %s is reserved. You pay at the event.', $name) . '</ok>');
+                        // reserved on the tab, or (billing mode "deadline") an open bill to pay online by a date
+                        $payBy = method_exists($event, 'getBillingMode') && $event->getBillingMode() === 'deadline' ? $event->getTicketPayBy() : null;
+                        $out->writeln('<ok>' . ($payBy
+                            ? t('You are in: your ticket for %1$s is reserved. Pay it by %2$s (run "pay"), or your place is released.', $name, $c->app->make('date')->formatDateTime($payBy))
+                            : t('You are in: your ticket for %s is reserved. You pay at the event.', $name)) . '</ok>');
                         self::seatHint($c, $out, $event, $participation->getParticipant($event, (int) $c->user->getUserID()));
 
                         return 0;
@@ -425,8 +432,8 @@ class EventCommands
                     $status = '<warn>' . t('waitlist #%d', $position) . '</warn>';
                 } elseif ($p->isInterested()) {
                     $status = '<dim>' . t('interested') . '</dim>';
-                } elseif ($p->getCheckedInAt() || $event->isOver($now)) {
-                    $status = '<ok>' . ($p->getCheckedOutAt() || $event->isOver($now) ? t('was there') : t('checked in')) . '</ok>';
+                } elseif ($p->getStatus() === 'attending' || $p->getStatus() === 'attended' || $event->isOver($now)) {
+                    $status = '<ok>' . ($p->getStatus() === 'attending' && !$event->isOver($now) ? t('checked in') : t('was there')) . '</ok>';
                 } else {
                     $status = '<ok>' . t('signed up') . '</ok>';
                 }
